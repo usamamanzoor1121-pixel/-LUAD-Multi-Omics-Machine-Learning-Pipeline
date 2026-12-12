@@ -1,0 +1,34 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+==========================================================================
+scripts/outputs/17_figures.py figure set for manuscript v3
+==========================================================================
+
+Figure 1: study cohort and data
+    computing PCA on the 2,000 most variable genes ...
+  wrote Figure1_cohort_and_data.png / .pdf
+
+Figure 2: transcriptomic landscape
+  wrote Figure2_transcriptomic_landscape.png / .pdf
+
+Figure 3: non-coding transcripts and the immune component
+  wrote Figure3_noncoding_and_immune.png / .pdf
+
+Figure 4: transcriptional programmes
+  wrote Figure4_transcriptional_programmes.png / .pdf
+
+Figure 5: protein-interaction network
+  wrote Figure5_interaction_network.png / .pdf
+
+Figure 6: somatic mutation landscape and selection
+  wrote Figure6_mutation_and_selection.png / .pdf
+
+Figure 7: DNA methylation and methylation-expression relationships
+  wrote Figure7_methylation_and_integration.png / .pdf
+
+Figure 8: survival
+  wrote Figure8_survival.png / .pdf
+
+figures in <repo>/results/figures

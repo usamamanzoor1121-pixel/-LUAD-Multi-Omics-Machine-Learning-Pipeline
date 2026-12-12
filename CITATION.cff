@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+title: >-
+  Resolving the Composition of Bulk Molecular Signals in Lung Adenocarcinoma:
+  Transcriptomic, Epigenomic and Mutational Analysis of the Complete TCGA Cohort
+message: >-
+  If you use this analysis code or the derived result tables, please cite the
+  repository. The associated paper is not yet published; this entry will be
+  updated with the publication reference and DOI once one exists.
+type: software
+authors:
+  - given-names: Usama
+    family-names: Manzoor
+    affiliation: Jinnah Sindh Medical University, Karachi, Pakistan
+  - given-names: Ayesha
+    family-names: Khalid
+    affiliation: Government College University, Lahore, Pakistan
+  - given-names: Haseeb
+    family-names: Raza
+    affiliation: University of Agriculture, Faisalabad, Pakistan
+  - given-names: Malik Ahsan
+    family-names: Ali
+    affiliation: Muhammad Ali Jinnah University, Karachi, Pakistan
+  - given-names: Yulia A.
+    family-names: Medvedeva
+repository-code: >-
+  https://github.com/usamamanzoor1121-pixel/-LUAD-Multi-Omics-Machine-Learning-Pipeline
+license: MIT
+keywords:
+  - lung adenocarcinoma
+  - TCGA
+  - TCGA-LUAD
+  - transcriptomics
+  - DNA methylation
+  - somatic mutation
+  - differential expression
+  - gene-set enrichment
+  - tumour microenvironment
+  - reproducible research
+abstract: >-
+  Analysis code and derived result tables for a study of the complete
+  open-access TCGA lung adenocarcinoma cohort. Bulk differential expression,
+  pathway enrichment, somatic mutation frequency and DNA methylation are each
+  decomposed into the components that generate them -- gene biotype, cell
+  lineage, gene family, coding length and position relative to the
+  transcription start site -- and promoter methylation is correlated with
+  expression gene by gene in the patients profiled by both assays, with
+  positional and permutation controls. The pipeline runs end to end from the
+  committed GDC file manifests.
+references:
+  - type: database
+    title: >-
+      The Cancer Genome Atlas Lung Adenocarcinoma (TCGA-LUAD) project,
+      open-access tier
+    institution:
+      name: NCI Genomic Data Commons
+    url: https://portal.gdc.cancer.gov/projects/TCGA-LUAD
+    notes: >-
+      Primary data source. All primary data analysed in this study are
+      publicly available from the GDC and were obtained through the GDC API.

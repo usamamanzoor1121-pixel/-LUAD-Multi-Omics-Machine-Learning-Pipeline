@@ -1,0 +1,51 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+==============================================================================
+Per-criterion accounting for the survival candidate rule
+==============================================================================
+
+C1  strict DE (padj < 0.01, |log2FC| > 2.0), protein-coding : 1927
+C2  top-15 network genes by degree                            : 15
+C3  curated LUAD cancer genes                                 : 15
+
+    C1 and C2       =   15   ['CAV1', 'CSAG1', 'CTAG2', 'F2', 'FGF10', 'HBA2', 'IL6', 'MAGEA1', 'MAGEA12', 'MAGEA3', 'MAGEA4', 'MAGEA6', 'PRAME', 'SST', 'TEK']
+    C1 and C3       =    1   ['CDKN2A']
+    C2 and C3       =    0   
+    C1 and C2 and C3 =   0   <- the candidate set the rule returns
+
+every C2 gene also satisfies C1 : True
+  -> C1 adds no constraint beyond C2, because the network candidate pool is
+     drawn from the fold-change-ranked list. The rule reduces to C2 and C3.
+
+------------------------------------------------------------------------------
+Differential-expression status of the 15 curated genes
+------------------------------------------------------------------------------
+gene          log2FC  |log2FC|        padj  meets C1  reason if not                 
+TP53          +0.550     0.550    1.51e-07        no  |log2FC| = 0.55 <= 2.0        
+KRAS          +0.627     0.627    1.19e-08        no  |log2FC| = 0.63 <= 2.0        
+EGFR          +0.390     0.390    3.60e-02        no  padj >= 0.01                  
+STK11         -0.019     0.019    8.51e-01        no  padj >= 0.01                  
+KEAP1         +0.127     0.127    1.15e-01        no  padj >= 0.01                  
+MYC           -0.259     0.259    1.12e-01        no  padj >= 0.01                  
+CDKN2A        +3.595     3.595    1.94e-42       yes                                
+RB1           -0.423     0.423    3.70e-07        no  |log2FC| = 0.42 <= 2.0        
+NF1           +0.427     0.427    1.14e-07        no  |log2FC| = 0.43 <= 2.0        
+BRAF          -0.048     0.048    5.35e-01        no  padj >= 0.01                  
+MET           +1.226     1.226    1.10e-08        no  |log2FC| = 1.23 <= 2.0        
+ERBB2         +0.947     0.947    1.55e-14        no  |log2FC| = 0.95 <= 2.0        
+PIK3CA        -0.319     0.319    7.93e-06        no  |log2FC| = 0.32 <= 2.0        
+ATM           +0.029     0.029    7.47e-01        no  padj >= 0.01                  
+SMARCA4       +0.457     0.457    5.67e-06        no  |log2FC| = 0.46 <= 2.0        
+
+largest |log2FC| in the curated list      : 3.595
+C1 fold-change threshold                  : 2.0
+curated genes satisfying C1 outright      : 1/15
+
+The C1 thresholds are achievable: CDKN2A satisfies C1.
+The empty triple intersection is therefore driven by C2 and C3 -- no
+curated cancer gene is among the highest-degree network genes -- and not
+by thresholds that no curated gene could meet.
+
+done; outputs in <repo>/results/tables

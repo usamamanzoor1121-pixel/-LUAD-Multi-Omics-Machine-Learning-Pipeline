@@ -1,0 +1,105 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+==============================================================================
+scripts/methylation/13_methylation_analysis.py full-cohort DNA methylation analysis
+==============================================================================
+manifest (excl. Recurrent Tumor): 505 files
+  {'Primary Tumor': 473, 'Solid Tissue Normal': 32}
+  after sample/patient dedup: 490 (removed 15)
+  parsed 50/490 ...
+  parsed 100/490 ...
+  parsed 150/490 ...
+  parsed 200/490 ...
+  parsed 250/490 ...
+  parsed 300/490 ...
+  parsed 350/490 ...
+  parsed 400/490 ...
+  parsed 450/490 ...
+
+beta matrix: 486427 probes x 490 samples (0.95 GB float32)
+  {'Primary Tumor': 458, 'Solid Tissue Normal': 32}
+
+groups: 458 Primary Tumor vs 32 Solid Tissue Normal
+
+probe retention:
+  complete-case (original rule, 0 missing): 333015
+  <= 10% missing (rule used here)  : 406203
+  -> the complete-case rule is far stricter at 505 samples than at 100,
+     which is why both are reported
+analysing 406203 probes
+
+--- distributional assumption checks ---
+  tumor  : D'Agostino K^2 on 2000 random probes -- 87.0% reject normality at p<0.05
+  normal : D'Agostino K^2 on 2000 random probes -- 21.8% reject normality at p<0.05
+  (M-value transformation improves but does not guarantee normality; the
+   rank-based test below is therefore run as the robustness check)
+
+--- differential testing in chunks of 40,000 probes ---
+  40,000/406,203 probes tested
+  80,000/406,203 probes tested
+  120,000/406,203 probes tested
+  160,000/406,203 probes tested
+  200,000/406,203 probes tested
+  240,000/406,203 probes tested
+  280,000/406,203 probes tested
+  320,000/406,203 probes tested
+  360,000/406,203 probes tested
+  400,000/406,203 probes tested
+  406,203/406,203 probes tested
+
+--- Welch t-test on M-values (primary, as in the original analysis) ---
+  hypermethylated (padj<0.05, dbeta>=+0.2): 12456
+  hypomethylated  (padj<0.05, dbeta<=-0.2): 8365
+  stable                                        : 385382
+
+--- Mann-Whitney U robustness check (rank-based, no normality assumption) ---
+  hypermethylated: 12452
+  hypomethylated : 8362
+  DMP concordance t-test vs Mann-Whitney: 20814/20821 (Jaccard=1.000)
+
+--- probe-to-gene annotation (SeSAMe / Zhou-lab HM450 GENCODE v41) ---
+  annotation rows: 486427
+  probes annotated to >=1 gene: 360717 of 406203
+  region split: {'promoter': 241545, 'gene_body': 119172, 'intergenic': 45275}
+
+  DMP status by region:
+    status      Hypermethylated  Hypomethylated  Stable
+    region                                             
+    gene_body              2711            3296  113165
+    intergenic             1752            2029   41494
+    promoter               7993            3040  230512
+
+  fraction hypermethylated by region: {'gene_body': 0.0227, 'intergenic': 0.0387, 'promoter': 0.0331}
+  (CpG-island promoter hypermethylation with global hypomethylation
+   elsewhere is the canonical cancer methylome pattern; this is the
+   first time this analysis can test for it at all)
+
+  building gene-level promoter summary ...
+  genes with >=1 annotated promoter probe: 33448
+  {'no_net_change': 27668, 'promoter_hypermethylated': 3334, 'promoter_hypomethylated': 2446}
+
+  top 15 genes by mean promoter delta-beta (hypermethylated):
+    RDXP1          dbeta=+0.419 probes=1 hyper=1 padj=1.38e-51
+    SCDP1          dbeta=+0.404 probes=1 hyper=1 padj=9.14e-27
+    ENSG00000231951 dbeta=+0.396 probes=5 hyper=5 padj=1.73e-51
+    NUS1P3         dbeta=+0.374 probes=1 hyper=1 padj=2.34e-33
+    ENSG00000250850 dbeta=+0.373 probes=1 hyper=1 padj=9.34e-32
+    ENSG00000234921 dbeta=+0.362 probes=1 hyper=1 padj=3.33e-26
+    CYP2C23P       dbeta=+0.351 probes=4 hyper=4 padj=3.09e-44
+    TPM4P1         dbeta=+0.351 probes=4 hyper=4 padj=3.09e-44
+    DRD5           dbeta=+0.348 probes=3 hyper=3 padj=8.05e-23
+    ENSG00000285612 dbeta=+0.346 probes=1 hyper=1 padj=2.26e-37
+    ENSG00000106540 dbeta=+0.343 probes=6 hyper=5 padj=1.73e-51
+    ENSG00000268981 dbeta=+0.337 probes=1 hyper=1 padj=1.48e-20
+    ENSG00000270475 dbeta=+0.337 probes=1 hyper=1 padj=1.48e-20
+    ENSG00000287674 dbeta=+0.331 probes=8 hyper=8 padj=3.07e-52
+    MARCHF11       dbeta=+0.325 probes=17 hyper=15 padj=4.68e-125
+
+--- exporting tumour beta matrices for scripts/integration/14_methylation_expression.py integration ---
+  promoter : 241545 probes x 458 tumours
+  gene body: 60000 probes (seeded random sample of 119172) x 458 tumours
+  probe->gene map for exported probes: 301545 rows
+
+scripts/methylation/13_methylation_analysis.py done in 12.5 min; outputs in <repo>/results/tables

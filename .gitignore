@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------------------
+# Downloaded GDC payloads. These are large, they are redistributed by the NCI
+# Genomic Data Commons, and they are fully specified by the manifests in
+# data/manifests/ -- so they are fetched, not committed.
+# ---------------------------------------------------------------------------
+data/raw/
+
+# Third-party array annotation, downloaded by the methylation step.
+data/annotation/
+
+# Large derived matrices rebuilt by the pipeline from data/raw/.
+data/processed/LUAD_raw_counts.csv
+data/processed/LUAD_tpm.csv
+data/processed/LUAD_log2_normalized.csv
+data/processed/LUAD_mutations_combined.csv.gz
+data/processed/tmb_per_patient_all_aliquots.csv
+data/processed/*.parquet
+
+# ---------------------------------------------------------------------------
+# Never commit credentials. Tokens belong in the environment or in a
+# credential helper, never in the working tree.
+# ---------------------------------------------------------------------------
+*.pem
+*.key
+.netrc
+.env
+.env.*
+*token*
+*credential*
+*secret*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp

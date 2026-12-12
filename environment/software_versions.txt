@@ -1,0 +1,87 @@
+Software environment of the published analysis
+==============================================
+
+Recorded from the machine the deposited results were produced on. Versions of
+the Python packages are also pinned in requirements.txt.
+
+
+Platform
+--------
+Ubuntu 22.04.5 LTS (x86_64), running under Windows Subsystem for Linux 2
+No GPU used. Peak resident memory of the heaviest step (DNA methylation,
+scripts/methylation/13_methylation_analysis.py) was approximately 2.3 GB;
+the analysis was developed within a 9 GB memory budget.
+
+
+Python
+------
+Python                    3.10.12
+
+pandas                    2.3.3
+numpy                     2.2.6
+scipy                     1.15.3
+statsmodels               0.15.0
+matplotlib                3.10.9
+seaborn                   0.13.2
+adjustText                1.4.0
+pydeseq2                  0.5.2
+gseapy                    1.3.2
+lifelines                 0.30.0
+networkx                  3.4.2
+requests                  2.34.2
+pyarrow                   25.0.1
+tabulate                  0.10.0
+
+
+R
+-
+R version 4.1.2 (2021-11-01)
+DESeq2 (Bioconductor)     1.34.0
+
+Used only by scripts/transcriptomics/05_differential_expression_R.R, which runs
+the reference R implementation of DESeq2 on the same count matrix as the Python
+implementation so that the two can be compared. The rest of the pipeline is
+pure Python; if R is not available, that one step and the comparison step that
+consumes it (06_compare_implementations.py) can be skipped without affecting
+any other result.
+
+
+External services and resources, with the exact release used
+------------------------------------------------------------
+NCI Genomic Data Commons API      https://api.gdc.cancer.gov
+                                  project TCGA-LUAD, open-access tier
+                                  file-level manifests with checksums are
+                                  committed under data/manifests/
+
+STRING                            release 12.5
+                                  queried at the version-stable address
+                                  https://version-12-5.string-db.org/api
+                                  required interaction score 700, species 9606
+                                  recorded in
+                                  results/tables/string_version_used.txt
+
+Enrichr gene-set libraries        KEGG_2021_Human
+                                  GO_Biological_Process_2023
+                                  downloaded once and archived verbatim under
+                                  results/genesets/ with SHA-256 checksums,
+                                  byte counts, term counts and retrieval
+                                  timestamps in genesets_provenance.csv.
+                                  All enrichment steps read the archived
+                                  copies, never the live endpoint.
+
+HM450 probe annotation            Zhou laboratory HM450 hg38 manifest,
+                                  GENCODE v41
+                                  (HM450.hg38.manifest.gencode.v41.tsv.gz)
+                                  downloaded into data/annotation/, which is
+                                  not committed.
+
+
+Why the external releases are pinned
+------------------------------------
+STRING and Enrichr both serve whatever build is current at the time of the
+request. An analysis that queries them live is therefore not reproducible: the
+same gene list returns a different network, or different enriched terms, months
+later. Pinning the STRING release in the request address and archiving the
+gene-set definitions on disk removes that dependency, at the cost of fixing the
+analysis to a named release -- which is the correct trade-off for a published
+result.

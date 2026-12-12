@@ -1,0 +1,36 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+==========================================================================
+scripts/outputs/18_tables.py manuscript v3 tables
+==========================================================================
+
+Table 1: data retrieved and analysed
+  wrote Table1_data_retrieved_and_analysed.csv / .md
+                            Assay Files retrieved Primary tumour Adjacent normal  Patients                                                    Notes
+     RNA sequencing (STAR–Counts)             601            517              59       518                           58 matched tumour–normal pairs
+DNA methylation (HM450, SeSAMe β)             507            458              32       461                     455 tumours also have RNA sequencing
+    Somatic mutation (masked MAF)             618            557               —       557 194,729 variants; calls are already tumour–normal paired
+   Clinical and follow-up records               —              —               —       585                                      all TCGA-LUAD cases
+
+Table 2: clinical characteristics of the analysed cohort
+  wrote Table2_clinical_characteristics.csv / .md
+                  Characteristic                             Value
+               Patients analysed                               517
+Age at diagnosis, median (range)                  66 (33–88) years
+                  Age documented                       498 (96.3%)
+             Vital status: alive                       330 (63.8%)
+          Vital status: deceased                       187 (36.2%)
+                Stage documented                       396 (76.6%)
+                         Stage I         220 (55.6% of documented)
+                        Stage II                        91 (23.0%)
+                       Stage III                        63 (15.9%)
+                        Stage IV                         22 (5.6%)
+       Smoking status documented                       503 (97.3%)
+            Lifelong non-smokers          75 (14.9% of documented)
+     Survival-evaluable patients                               504
+         Deaths during follow-up                               182
+                             Sex not populated in this GDC release
+
+tables in <repo>/results/tables

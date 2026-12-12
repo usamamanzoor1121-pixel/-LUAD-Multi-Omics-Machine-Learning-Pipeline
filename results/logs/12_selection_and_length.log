@@ -1,0 +1,117 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+==============================================================================
+scripts/mutation/12_selection_and_length.py gene-length bias and synonymous-baseline selection test
+==============================================================================
+loading combined cohort variant table ...
+  194729 variants, columns available: 10
+  patients: 557
+  CDS_position absent from the combined table -- re-scanning raw MAFs for Hugo_Symbol + CDS_position ...
+    618 MAF files to scan
+    scanned 150/618 (12895 genes so far)
+    scanned 300/618 (15244 genes so far)
+    scanned 450/618 (16527 genes so far)
+    scanned 600/618 (17139 genes so far)
+  CDS length recovered for 17174 genes (median 1371 bp); cached to gene_cds_lengths.csv
+  non-synonymous variants: 146814, synonymous: 42349
+
+cohort-wide non-synonymous fraction (expected under neutrality): 0.7761
+genes with >=10 coding variants (testable): 5979 of 17230
+
+==============================================================================
+TOP 20 GENES BY RAW PATIENT FREQUENCY, with length and selection context
+==============================================================================
+gene         %pts   CDS bp  pts/kb   nsyn   syn    N/S   sel padj  verdict
+------------------------------------------------------------------------------------------------
+TP53        49.55     1182  233.50    321     3 107.00   1.81e-27  SELECTED
+TTN         43.45   103053    2.35    624   178   3.51   1.00e+00  neutral
+MUC16       40.22    43524    5.15    419   137   3.06   1.00e+00  neutral
+CSMD3       37.70    11124   18.88    411    69   5.96   6.55e-03  SELECTED
+RYR2        35.55    14904   13.29    358   109   3.28   1.00e+00  neutral
+LRP1B       33.21    13800   13.41    332    60   5.53   1.11e-01  neutral
+ZFHX4       30.70    10851   15.76    263    54   4.87   8.10e-01  neutral
+USH2A       29.80    15609   10.63    287    84   3.42   1.00e+00  neutral
+KRAS        26.75      570  261.40    163     0    n/a   3.42e-15  SELECTED
+XIRP2       24.06    10650   12.58    185    42   4.40   9.09e-01  neutral
+FLG         23.16    12186   10.59    215    44   4.89   8.23e-01  neutral
+SPTA1       22.08     7260   16.94    169    43   3.93   1.00e+00  neutral
+NAV3        20.65     7158   16.07    150    19   7.89   7.16e-02  neutral
+COL11A1     20.47     5421   21.03    155    13  11.92   4.34e-04  SELECTED
+ZNF536      19.75     3903   28.18    149    39   3.82   1.00e+00  neutral
+ANK2        19.03    11874    8.93    149    40   3.73   1.00e+00  neutral
+FAT3        18.85    13674    7.68    164    61   2.69   1.00e+00  neutral
+PCLO        18.49    15429    6.68    132    34   3.88   1.00e+00  neutral
+CSMD1       18.13    10698    9.44    136    48   2.83   1.00e+00  neutral
+PCDH15      17.95     5868   17.04    150    36   4.17   1.00e+00  neutral
+
+==============================================================================
+TOP 20 BY LENGTH-NORMALISED FREQUENCY (patients mutated per kb of CDS)
+==============================================================================
+gene        pts/kb   %pts   CDS bp   sel padj
+--------------------------------------------------
+KRAS        261.40  26.75      570   3.42e-15
+TP53        233.50  49.55     1182   1.81e-27
+IGHV1OR21-1   59.49   3.77      353   1.00e+00
+REG3A        56.82   5.39      528   8.29e-01
+CDKN2A       53.08   4.49      471   6.11e-01
+KEAP1        52.27  17.59     1875   3.59e-07
+STK11        50.69  11.85     1302   1.63e-02
+POM121L12    47.14   7.54      891   1.00e+00
+KRTAP21-1    41.67   1.80      240   1.00e+00
+OR4A15       40.21   6.82      945   1.00e+00
+REG1B        39.92   3.59      501   8.10e-01
+SNTG1        39.90  11.13     1554   1.00e+00
+IGKV1-27     39.89   2.51      351   1.00e+00
+REG3G        39.77   3.77      528   1.00e+00
+DCAF4L2      39.56   8.44     1188   1.00e+00
+OR5L1        38.46   6.46      936   1.00e+00
+IGKV3D-11    37.46   2.33      347   1.00e+00
+OR2M5        37.27   6.28      939   1.00e+00
+OR2M3        37.27   6.28      939   1.00e+00
+IGHV3OR16-8   37.25   2.33      349   1.00e+00
+
+==============================================================================
+DIRECT TEST OF THE MANUSCRIPT'S CLAIM
+==============================================================================
+
+genes the manuscript calls length artifacts:
+  gene         %pts  rank   CDS bp    N/S   sel padj  verdict
+  TTN         43.45     2   103053   3.51   1.00e+00  neutral
+  MUC16       40.22     3    43524   3.06   1.00e+00  neutral
+  CSMD3       37.70     4    11124   5.96   6.55e-03  SELECTED
+  RYR2        35.55     5    14904   3.28   1.00e+00  neutral
+  LRP1B       33.21     6    13800   5.53   1.11e-01  neutral
+  ZFHX4       30.70     7    10851   4.87   8.10e-01  neutral
+  USH2A       29.80     8    15609   3.42   1.00e+00  neutral
+  FLG         23.16    11    12186   4.89   8.23e-01  neutral
+  XIRP2       24.06    10    10650   4.40   9.09e-01  neutral
+  COL11A1     20.47    14     5421  11.92   4.34e-04  SELECTED
+
+genes the manuscript calls genuine drivers:
+  gene         %pts  rank   CDS bp    N/S   sel padj  verdict
+  TP53        49.55     1     1182 107.00   1.81e-27  SELECTED
+  KRAS        26.75     9      570    n/a   3.42e-15  SELECTED
+  STK11       11.85    73     1302  22.67   1.63e-02  SELECTED
+  KEAP1       17.59    22     1875 101.00   3.59e-07  SELECTED
+  EGFR        13.29    53     3633  26.00   8.24e-05  SELECTED
+  BRAF         7.18   262     2421  54.00   1.27e-02  SELECTED
+  NF1         10.05   113     8520  14.40   7.27e-02  neutral
+  RB1          5.75   418     2787  38.00   1.96e-01  neutral
+  SMARCA4      7.90   205     4944  18.00   1.51e-01  neutral
+  PIK3CA       4.49   720     3207  16.50   7.55e-01  neutral
+  MET          3.41  1237     4173   4.40   1.00e+00  neutral
+  ERBB2        2.15  2556     3768   3.00   1.00e+00  neutral
+  ATM          7.54   237     9171  49.00   2.89e-02  SELECTED
+  CDKN2A       4.49   720      471  19.00   6.11e-01  neutral
+
+SUMMARY: 8/10 claimed length artifacts test as neutral; 7/14 claimed drivers test as positively selected.
+The manuscript's qualitative claim is therefore testable in these data and is
+supported/refuted by the table above rather than merely asserted.
+
+genes with FDR<0.05 excess of non-synonymous mutations: 10
+top 25 by selection evidence:
+  TP53, KRAS, KEAP1, EGFR, COL11A1, CSMD3, BRAF, STK11, SETD2, ATM
+
+scripts/mutation/12_selection_and_length.py done in 0.5 min

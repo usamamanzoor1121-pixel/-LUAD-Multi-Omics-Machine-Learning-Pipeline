@@ -1,0 +1,18 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+
+==============================================================================
+Fetching and archiving gene-set definitions
+==============================================================================
+  KEGG_2021_Human: using already-archived copy (0.2 MB)
+      320 terms, median size 78, 21 terms with <20 genes
+  GO_Biological_Process_2023: using already-archived copy (1.4 MB)
+      5407 terms, median size 15, 3286 terms with <20 genes
+  provenance written: <repo>/results/genesets/genesets_provenance.csv
+
+  KEGG_2021_Human: 320 terms parsed
+  GO_Biological_Process_2023: 5407 terms parsed
+
+done

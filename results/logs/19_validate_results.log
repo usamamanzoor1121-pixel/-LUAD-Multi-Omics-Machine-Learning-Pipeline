@@ -1,0 +1,82 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+==============================================================================
+Validating the deposited tables against the values reported in the paper
+==============================================================================
+68 quantities
+
+  ok     [COH-1] RNA-seq primary tumours = 517
+  ok     [COH-2] RNA-seq adjacent normals = 59
+  ok     [COH-3] RNA-seq patients = 518
+  ok     [COH-4] matched tumour-normal pairs = 58
+  ok     [COH-5] methylation tumours = 458
+  ok     [COH-6] methylation adjacent normals = 32
+  ok     [DE-1] genes tested = 26216
+  ok     [DE-2] differentially expressed features = 5075
+  ok     [DE-3] higher in tumour = 3671
+  ok     [DE-4] lower in tumour = 1404
+  ok     [DE-5] protein-coding features = 2918
+  ok     [DE-6] protein-coding share (%) = 57.5
+  ok     [DE-7] lncRNA features = 1466
+  ok     [DE-8] immunoglobulin segments = 228
+  ok     [DE-9] immunoglobulin median log2 fold change = 2.51
+  ok     [DE-10] TP53 log2 fold change = 0.55
+  ok     [DE-11] KRAS log2 fold change = 0.63
+  ok     [DE-12] SFTPC log2 fold change = -4.68
+  ok     [DE-13] AGER log2 fold change = -4.99
+  ok     [DE-14] FAM83A log2 fold change = 6.82
+  ok     [DE-15] CDKN2A log2 fold change = 3.6
+  ok     [DE-16] paired-sample sign concordance (%) = 98.1
+  ok     [DE-17] paired-sample still significant (%) = 91.6
+  ok     [ENR-1] ORA terms, higher in tumour = 64
+  ok     [ENR-2] ORA terms higher in tumour corroborated by GSEA = 29
+  ok     [ENR-3] ORA terms, lower in tumour = 127
+  ok     [ENR-4] ORA terms lower in tumour corroborated by GSEA = 86
+  ok     [ENR-5] histone-cluster genes in the query set = 34
+  ok     [PPI-1] highest node degree = 9
+  ok     [MUT-1] total somatic variants = 194729
+  ok     [MUT-2] Missense_Mutation share (%) = 64.8
+  ok     [MUT-3] Silent share (%) = 21.7
+  ok     [MUT-4] Nonsense_Mutation share (%) = 5.4
+  ok     [MUT-5] TTN CDS length (bp) = 103053
+  ok     [MUT-6] TP53 CDS length (bp) = 1182
+  ok     [MUT-7] TTN nonsynonymous:synonymous ratio = 3.51
+  ok     [MUT-8] MUC16 nonsynonymous:synonymous ratio = 3.06
+  ok     [MUT-9] TP53 nonsynonymous:synonymous ratio = 107.0
+  ok     [MUT-10] KEAP1 nonsynonymous:synonymous ratio = 101.0
+  ok     [MUT-11] cohort nonsynonymous:synonymous baseline = 3.47
+  ok     [MUT-12] genes under selection at FDR 0.05 = 10
+  ok     [MUT-13] median tumour mutational burden (per Mb) = 4.26
+  ok     [MUT-14] hypermutator threshold, 90th percentile (per Mb) = 13.95
+  ok     [MUT-15] hypermutated patients = 56
+  ok     [MET-1] hypermethylated probes = 12456
+  ok     [MET-2] hypomethylated probes = 8365
+  ok     [MET-3] promoter hypermethylated:hypomethylated ratio = 2.63
+  ok     [MET-4] gene_body hypermethylated:hypomethylated ratio = 0.82
+  ok     [MET-5] intergenic hypermethylated:hypomethylated ratio = 0.86
+  ok     [MET-6] tumour probes rejecting normality (%) = 87.0
+  ok     [INT-1] tumours with both assays = 455
+  ok     [INT-2] promoter genes tested = 18762
+  ok     [INT-3] promoter median rho = -0.095
+  ok     [INT-4] promoter correlations negative (%) = 71.3
+  ok     [INT-5] FDR-significant inverse correlations = 9105
+  ok     [INT-6] gene-body median rho = 0.03
+  ok     [INT-7] permuted median rho = 0.003
+  ok     [SUR-1] survival cohort size = 504
+  ok     [SUR-2] deaths = 182
+  ok     [SUR-3] KRAS age-adjusted hazard ratio = 1.4
+  ok     [SUR-4] KRAS age-adjusted adjusted p = 0.016
+  ok     [SUR-5] KRAS stage-adjusted hazard ratio = 1.32
+  ok     [SUR-6] minimum detectable hazard ratio at 80% power = 1.51
+  ok     [SUR-7] proportional-hazards tests run = 75
+  ok     [SUR-8] proportional-hazards tests passed = 73
+  ok     [RUL-1] C1 strict differential expression = 1927
+  ok     [RUL-2] C1 and C2 = 15
+  ok     [RUL-3] C1 and C2 and C3 = 0
+
+==============================================================================
+passed 68/68
+
+Every reported value is reproduced by the deposited tables.

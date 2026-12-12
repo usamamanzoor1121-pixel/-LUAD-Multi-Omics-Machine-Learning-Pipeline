@@ -1,0 +1,2 @@
+C1_strict_DE,C2_top_hubs,C3_curated,C1_and_C2,C1_and_C3,C2_and_C3,C1_C2_C3,C1_and_C3_genes,C2_and_C3_genes,C2_subset_of_C1,max_abs_log2FC_curated,C1_log2FC_threshold,C1_padj_threshold,n_curated_meeting_C1,rule_structurally_empty
+1927,15,15,15,1,0,0,CDKN2A,,True,3.5952638345262824,2.0,0.01,1,False

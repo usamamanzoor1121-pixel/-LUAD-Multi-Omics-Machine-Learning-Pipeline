@@ -1,0 +1,73 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+==============================================================================
+scripts/preprocessing/03_build_expression_matrix.py full-cohort RNA-Seq matrix assembly
+==============================================================================
+manifest: 601 unique files
+  sample types: {'Primary Tumor': 540, 'Solid Tissue Normal': 59, 'Recurrent Tumor': 2}
+after excluding Recurrent Tumor: 599 files
+
+duplicate sample_submitter_id values: 11 ids across 22 files
+   dropping duplicate file 201c0fbc-124c-4ef0-b767-393443a47892 for sample TCGA-44-2656-01A
+   dropping duplicate file 946692ad-ed52-4bd8-85ac-efe5178b15b4 for sample TCGA-44-2662-01A
+   dropping duplicate file e8da0b02-8b75-4a85-b91a-6f8d1582a95c for sample TCGA-44-2665-01A
+   dropping duplicate file 36c7d3a4-193f-49fd-b367-e7aacc4eebe2 for sample TCGA-44-2666-01A
+   dropping duplicate file 5f2d965a-25df-4736-a675-efeb59341a04 for sample TCGA-44-2668-01A
+   dropping duplicate file cff4fca2-d0e1-4e90-9d3c-639f995fc9ed for sample TCGA-44-3918-01A
+   dropping duplicate file 1e2233cf-4391-433c-9ef0-c215056ad02e for sample TCGA-44-4112-01A
+   dropping duplicate file 5601dc73-ba9b-4f53-95ef-5fc3de23640c for sample TCGA-44-5645-01A
+   dropping duplicate file 074b0792-df3c-4b59-9f50-793bc14bcb81 for sample TCGA-44-6146-01A
+   dropping duplicate file 3c9960fd-92f3-4bab-9771-933c95edc37f for sample TCGA-44-6147-01A
+   dropping duplicate file beb3712d-76e3-4c3a-becb-c94048ea8a7f for sample TCGA-44-6775-01A
+files after sample-id dedup: 588
+  parsed 100/588 ...
+  parsed 200/588 ...
+  parsed 300/588 ...
+  parsed 400/588 ...
+  parsed 500/588 ...
+
+parsed 588 samples; 0 manifest files absent on disk
+raw matrix: 60660 genes x 588 samples
+  {'Primary Tumor': 529, 'Solid Tissue Normal': 59}
+
+patients contributing >1 sample of the same type: 12
+   TCGA-44-2656 / Primary Tumor: 2 samples
+   TCGA-44-2662 / Primary Tumor: 2 samples
+   TCGA-44-2665 / Primary Tumor: 2 samples
+   TCGA-44-2666 / Primary Tumor: 2 samples
+   TCGA-44-2668 / Primary Tumor: 2 samples
+   TCGA-44-3917 / Primary Tumor: 2 samples
+   TCGA-44-3918 / Primary Tumor: 2 samples
+   TCGA-44-4112 / Primary Tumor: 2 samples
+   TCGA-44-5645 / Primary Tumor: 2 samples
+   TCGA-44-6146 / Primary Tumor: 2 samples
+   TCGA-44-6147 / Primary Tumor: 2 samples
+   TCGA-44-6775 / Primary Tumor: 2 samples
+removed 12 extra same-patient/same-type samples; 576 samples retained
+deduplicated matrix: 60660 genes x 576 samples
+  {'Primary Tumor': 517, 'Solid Tissue Normal': 59}
+  unique patients: 518
+
+count filter (>=10 counts in >=10% of samples): 26216 of 60660 genes retained
+patients with matched tumour AND normal RNA-Seq: 58
+
+build report:
+                                    0
+manifest_files_total              601
+excluded_recurrent_tumor            2
+dropped_duplicate_sample_ids       11
+files_absent_on_disk                0
+absent_file_ids                      
+samples_parsed                    588
+removed_same_patient_same_type     12
+samples_retained                  576
+primary_tumor                     517
+solid_tissue_normal                59
+unique_patients                   518
+genes_total                     60660
+genes_passing_filter            26216
+matched_pairs                      58
+
+scripts/preprocessing/03_build_expression_matrix.py done in 2.1 min; outputs in <repo>/data/processed

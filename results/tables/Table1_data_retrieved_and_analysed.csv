@@ -1,0 +1,5 @@
+Assay,Files retrieved,Primary tumour,Adjacent normal,Patients,Notes
+RNA sequencing (STAR–Counts),601,517,59,518,58 matched tumour–normal pairs
+"DNA methylation (HM450, SeSAMe β)",507,458,32,461,455 tumours also have RNA sequencing
+Somatic mutation (masked MAF),618,557,—,557,"194,729 variants; calls are already tumour–normal paired"
+Clinical and follow-up records,—,—,—,585,all TCGA-LUAD cases

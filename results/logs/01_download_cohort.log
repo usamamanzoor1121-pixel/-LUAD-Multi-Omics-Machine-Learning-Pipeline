@@ -1,0 +1,99 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+[2026-12-10 09:53:33] ==============================================================================
+[2026-12-10 09:53:33] scripts/data_acquisition/01_download_cohort.py full-cohort GDC download starting
+[2026-12-10 09:53:33] RAW target: <repo>/data/raw
+[2026-12-10 09:53:33] [rnaseq] manifest lists 601 unique files (2.55 GB declared)
+[2026-12-10 09:53:33] [rnaseq] 25/601 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 09:54:05] [rnaseq] 50/601 processed, 17 MB new in 0.5 min (0.52 MB/s)
+[2026-12-10 09:54:37] [rnaseq] 75/601 processed, 68 MB new in 1.1 min (1.05 MB/s)
+[2026-12-10 09:55:36] [rnaseq] 100/601 processed, 110 MB new in 2.1 min (0.89 MB/s)
+[2026-12-10 09:55:49] [rnaseq] 125/601 processed, 140 MB new in 2.3 min (1.03 MB/s)
+[2026-12-10 09:56:56] [rnaseq] 150/601 processed, 199 MB new in 3.4 min (0.98 MB/s)
+[2026-12-10 09:57:42] [rnaseq] 175/601 processed, 255 MB new in 4.2 min (1.02 MB/s)
+[2026-12-10 09:59:00] [rnaseq] 200/601 processed, 322 MB new in 5.4 min (0.99 MB/s)
+[2026-12-10 10:00:25] [rnaseq] 225/601 processed, 390 MB new in 6.9 min (0.94 MB/s)
+[2026-12-10 10:00:57] [rnaseq] 250/601 processed, 420 MB new in 7.4 min (0.94 MB/s)
+[2026-12-10 10:01:36] [rnaseq] 275/601 processed, 458 MB new in 8.1 min (0.95 MB/s)
+[2026-12-10 10:02:34] [rnaseq] 300/601 processed, 513 MB new in 9.0 min (0.95 MB/s)
+[2026-12-10 10:03:46] [rnaseq] 325/601 processed, 568 MB new in 10.2 min (0.93 MB/s)
+[2026-12-10 10:04:25] [rnaseq] 350/601 processed, 623 MB new in 10.9 min (0.96 MB/s)
+[2026-12-10 10:05:28] [rnaseq] 375/601 processed, 678 MB new in 11.9 min (0.95 MB/s)
+[2026-12-10 10:06:29] [rnaseq] 400/601 processed, 733 MB new in 12.9 min (0.94 MB/s)
+[2026-12-10 10:07:15] [rnaseq] 425/601 processed, 784 MB new in 13.7 min (0.95 MB/s)
+[2026-12-10 10:08:11] [rnaseq] 450/601 processed, 844 MB new in 14.6 min (0.96 MB/s)
+[2026-12-10 10:08:36] [rnaseq] 475/601 processed, 873 MB new in 15.1 min (0.97 MB/s)
+[2026-12-10 10:09:39] [rnaseq] 500/601 processed, 924 MB new in 16.1 min (0.96 MB/s)
+[2026-12-10 10:10:29] [rnaseq] 525/601 processed, 984 MB new in 16.9 min (0.97 MB/s)
+[2026-12-10 10:11:04] [rnaseq] 550/601 processed, 1026 MB new in 17.5 min (0.98 MB/s)
+[2026-12-10 10:11:42] [rnaseq] 575/601 processed, 1077 MB new in 18.2 min (0.99 MB/s)
+[2026-12-10 10:12:36] [rnaseq] 600/601 processed, 1136 MB new in 19.1 min (0.99 MB/s)
+[2026-12-10 10:12:36] [rnaseq] 601/601 processed, 1140 MB new in 19.1 min (1.00 MB/s)
+[2026-12-10 10:12:36] [rnaseq] COMPLETE: downloaded=269, already_present=330, failed=2
+[2026-12-10 10:12:36]   [rnaseq] FAILED afa5c7c4-02f8-4417-873c-378937f5fbbb: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-12-10 10:12:36]   [rnaseq] FAILED 7181e057-0ec7-410b-b0fe-ff8de3d14d98: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-12-10 10:12:36] [methylation] manifest lists 507 unique files (6.66 GB declared)
+[2026-12-10 10:14:23] [methylation] 25/507 processed, 79 MB new in 1.8 min (0.74 MB/s)
+[2026-12-10 10:17:36] [methylation] 50/507 processed, 289 MB new in 5.0 min (0.96 MB/s)
+[2026-12-10 10:20:36] [methylation] 75/507 processed, 486 MB new in 8.0 min (1.01 MB/s)
+[2026-12-10 10:22:35] [methylation] 100/507 processed, 631 MB new in 10.0 min (1.05 MB/s)
+[2026-12-10 10:25:53] [methylation] 125/507 processed, 815 MB new in 13.3 min (1.02 MB/s)
+[2026-12-10 10:27:26] [methylation] 150/507 processed, 932 MB new in 14.8 min (1.05 MB/s)
+[2026-12-10 10:33:08] [methylation] 175/507 processed, 1260 MB new in 20.5 min (1.02 MB/s)
+[2026-12-10 10:38:37] [methylation] 200/507 processed, 1562 MB new in 26.0 min (1.00 MB/s)
+[2026-12-10 10:43:51] [methylation] 225/507 processed, 1877 MB new in 31.2 min (1.00 MB/s)
+[2026-12-10 10:48:26] [methylation] 250/507 processed, 2179 MB new in 35.8 min (1.01 MB/s)
+[2026-12-10 10:52:53] [methylation] 275/507 processed, 2481 MB new in 40.3 min (1.03 MB/s)
+[2026-12-10 10:57:19] [methylation] 300/507 processed, 2783 MB new in 44.7 min (1.04 MB/s)
+[2026-12-10 11:02:15] [methylation] 325/507 processed, 3112 MB new in 49.7 min (1.04 MB/s)
+[2026-12-10 11:07:21] [methylation] 350/507 processed, 3427 MB new in 54.7 min (1.04 MB/s)
+[2026-12-10 11:12:28] [methylation] 375/507 processed, 3742 MB new in 59.9 min (1.04 MB/s)
+[2026-12-10 11:16:21] [methylation] 400/507 processed, 4018 MB new in 63.7 min (1.05 MB/s)
+[2026-12-10 11:22:01] [methylation] 425/507 processed, 4346 MB new in 69.4 min (1.04 MB/s)
+[2026-12-10 11:26:34] [methylation] 450/507 processed, 4622 MB new in 74.0 min (1.04 MB/s)
+[2026-12-10 11:49:53] [methylation] 475/507 processed, 4871 MB new in 97.3 min (0.83 MB/s)
+[2026-12-10 11:58:19] [methylation] 500/507 processed, 5199 MB new in 105.7 min (0.82 MB/s)
+[2026-12-10 11:59:30] [methylation] 507/507 processed, 5291 MB new in 106.9 min (0.82 MB/s)
+[2026-12-10 11:59:30] [methylation] COMPLETE: downloaded=403, already_present=100, failed=4
+[2026-12-10 11:59:30]   [methylation] FAILED d51ec44a-29e6-424f-977a-515e4a8dd25e: ConnectionError: HTTPSConnectionPool(host='api.gdc.cancer.gov', port=443): Max retries exceeded with url: /data/d51ec44a-29e6-424f-977a-515e4a8dd25e (Caused by NameResolutionError("HTTPSConnection(host='api.gdc.cancer.gov', port=443): Failed to resolve 'api.gdc.cancer.gov' ([Errno -3] Temporary failure in name resolution)"))
+[2026-12-10 11:59:30]   [methylation] FAILED b2496625-f7e1-40df-aff1-a78105c25ebe: ConnectionError: HTTPSConnectionPool(host='api.gdc.cancer.gov', port=443): Max retries exceeded with url: /data/b2496625-f7e1-40df-aff1-a78105c25ebe (Caused by NameResolutionError("HTTPSConnection(host='api.gdc.cancer.gov', port=443): Failed to resolve 'api.gdc.cancer.gov' ([Errno -3] Temporary failure in name resolution)"))
+[2026-12-10 11:59:30]   [methylation] FAILED f60f1bdf-26cf-45b0-9052-f2b1dc9deb04: SSLError: HTTPSConnectionPool(host='api.gdc.cancer.gov', port=443): Max retries exceeded with url: /data/f60f1bdf-26cf-45b0-9052-f2b1dc9deb04 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))
+[2026-12-10 11:59:30]   [methylation] FAILED 2a618451-5bd2-4c4b-a4b4-376281cc5f43: SSLError: HTTPSConnectionPool(host='api.gdc.cancer.gov', port=443): Max retries exceeded with url: /data/2a618451-5bd2-4c4b-a4b4-376281cc5f43 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))
+[2026-12-10 11:59:30] [mutations] manifest lists 618 unique files (0.06 GB declared)
+[2026-12-10 11:59:30] [mutations] 25/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:30] [mutations] 50/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:30] [mutations] 75/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:30] [mutations] 100/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:30] [mutations] 125/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:30] [mutations] 150/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:30] [mutations] 175/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:30] [mutations] 200/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:30] [mutations] 225/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 250/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 275/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 300/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 325/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 350/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 375/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 400/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 425/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 450/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 475/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 500/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 525/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 550/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 575/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 600/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] 618/618 processed, 0 MB new in 0.0 min (0.00 MB/s)
+[2026-12-10 11:59:31] [mutations] COMPLETE: downloaded=0, already_present=618, failed=0
+[2026-12-10 11:59:31] status ledger written: <repo>/results/tables/download_status.csv
+[2026-12-10 11:59:31] final summary:
+status       FAILED  already_present  downloaded
+modality                                        
+methylation       4              100         403
+mutations         0              618           0
+rnaseq            2              330         269
+[2026-12-10 11:59:31] TOTAL FAILED: 6
+[2026-12-10 11:59:31] scripts/data_acquisition/01_download_cohort.py done

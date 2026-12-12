@@ -1,0 +1,61 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+==============================================================================
+scripts/survival/15_survival_analysis.py full-cohort survival analysis
+==============================================================================
+tumour patients with expression data : 517
+  missing follow-up time             : 9
+survival-eligible cohort            : 504 patients, 182 events (36.1%)
+  stage documented                  : 384 (76.2%)
+  median follow-up (days)           : 658
+
+--- power at the realised event count ---
+  minimum detectable HR (nominal       ) = 1.51 (or 0.66)
+  minimum detectable HR (Bonferroni/15 ) = 1.75 (or 0.57)
+  power to detect HR=1.14  =  14.1%
+  power to detect HR=1.25  =  32.5%
+  power to detect HR=1.5   =  78.1%
+  power to detect HR=1.66  =  92.8%
+  power to detect HR=2.0   =  99.7%
+
+curated genes with expression available: 15/15
+
+gene         n   ev  logrank p    padj |  HR(age)        p    padj |  HR(a+st)        p    padj
+----------------------------------------------------------------------------------------------------
+KRAS       504  182     0.0104   0.156 |    1.400   0.0011   0.016 |     1.322   0.0318   0.136
+MET        504  182     0.0695   0.521 |    1.087   0.0463   0.231 |     1.139   0.0135   0.136
+MYC        504  182     0.1327   0.663 |    1.086   0.2086   0.522 |     1.148   0.0885   0.190
+PIK3CA     504  182     0.2672   0.684 |    1.339   0.0455   0.231 |     1.477   0.0221   0.136
+TP53       504  182     0.2731   0.684 |    0.934   0.4421   0.688 |     0.806   0.0363   0.136
+BRAF       504  182     0.3270   0.684 |    0.821   0.1725   0.517 |     0.720   0.0660   0.183
+STK11      504  182     0.3588   0.684 |    1.002   0.9844   0.992 |     1.121   0.3617   0.452
+CDKN2A     504  182     0.3934   0.684 |    1.017   0.5940   0.743 |     1.016   0.6890   0.738
+KEAP1      504  182     0.4104   0.684 |    1.001   0.9920   0.992 |     0.981   0.8989   0.899
+ERBB2      504  182     0.6471   0.910 |    0.945   0.5176   0.706 |     0.834   0.0730   0.183
+SMARCA4    504  182     0.8022   0.910 |    0.936   0.4589   0.688 |     0.933   0.5434   0.627
+RB1        504  182     0.8208   0.910 |    0.903   0.3800   0.688 |     0.867   0.2997   0.409
+EGFR       504  182     0.9001   0.910 |    1.083   0.1457   0.517 |     1.090   0.1833   0.305
+ATM        504  182     0.9068   0.910 |    0.899   0.3692   0.688 |     0.846   0.2401   0.360
+NF1        504  182     0.9103   0.910 |    1.033   0.7886   0.910 |     0.797   0.1480   0.278
+
+FDR-significant: log-rank 0/15, Cox(age) 1/15, Cox(age+stage) 0/15
+
+--- TP53 follow-up on the E06 complete-case question ---
+  age-only, ALL patients            : HR=0.934 p=0.4421 (n=494, events=179)
+  age-only, stage-documented subset : HR=0.799 p=0.0326
+  age+stage, stage-documented subset: HR=0.806 p=0.0363 (n=379, events=123)
+  -> if the subset and all-patient age-only estimates now agree, the E06
+     discrepancy was a small-sample artifact; if they still diverge, the
+     complete-case restriction is genuinely informative about outcome.
+
+PH diagnostics: 75 covariate-level tests, 2 violations at p<0.05
+   VIOLATION MYC [age] expr: p=0.0078
+   VIOLATION MYC [age+stage] expr: p=0.0152
+
+stage covariate (III/IV vs I/II): median HR=2.56, median p=7.07e-07
+  (positive control: a strongly prognostic stage term alongside null gene
+   terms shows the models can detect real prognostic signal at this n)
+
+scripts/survival/15_survival_analysis.py done; outputs in <repo>/results/tables

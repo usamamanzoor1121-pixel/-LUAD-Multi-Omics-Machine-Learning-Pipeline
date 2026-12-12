@@ -1,0 +1,73 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+==============================================================================
+scripts/transcriptomics/06_compare_implementations.py pydeseq2 vs reference R DESeq2 agreement
+==============================================================================
+pydeseq2 rows: 26216, R DESeq2 rows: 26216
+genes present in both: 26216
+genes with a padj in both: 26216
+
+--- log2 fold change ---
+  Pearson  r = 0.998997  (p=0)
+  Spearman r = 1.000000
+  |difference|: mean=0.001850, median=0.000000, p95=0.000001, max=4.276412
+  genes with |difference| > 0.01 : 48 (0.183%)
+  genes with |difference| > 0.10 : 42
+
+--- test statistics ---
+  Wald statistic  Pearson r = 0.999815
+  -log10(padj)    Pearson r = 0.999285
+
+--- significance calls (padj<0.05, |log2FC|>1.5) ---
+  pydeseq2 significant : 5075
+  R DESeq2 significant : 5075
+  in both              : 5075
+  pydeseq2 only        : 0
+  R DESeq2 only        : 0
+  Jaccard index        : 1.000000
+  concordance of the union: 100.000%
+
+  genes with a different regulation call: 0
+
+--- top-150 up / top-150 down protein-coding fold-change ranking ---
+    (this is the exact selection rule feeding the STRING PPI candidate pool)
+  top-150 UP   overlap: 147/150 (98.0%)
+  top-150 DOWN overlap: 150/150 (100.0%)
+  UP in pydeseq2 only  : ['CGB5', 'EIF4E1B', 'GABRG2']
+  UP in R DESeq2 only  : ['HOXD13', 'PCP4', 'SOX14']
+
+--- characterising the genes whose log2FC differs by >0.10 ---
+  n = 42
+  baseMean: median=26.3 vs 209.3 for all genes
+  |log2FC| (pydeseq2): median=6.42 vs 0.59 for all genes
+  how many are called significant at all: 42/42
+  largest discrepancies:
+    HOXC12           baseMean=     54.0 lfc_py=  +12.07 lfc_R=   +7.80 diff=4.28
+    MAGEA12          baseMean=    226.1 lfc_py=  +12.58 lfc_R=   +8.82 diff=3.76
+    TM4SF5           baseMean=     51.7 lfc_py=  +10.42 lfc_R=   +7.11 diff=3.31
+    AC026336.3       baseMean=     21.1 lfc_py=   +8.86 lfc_R=   +5.88 diff=2.98
+    LINC01194        baseMean=     28.5 lfc_py=   +5.47 lfc_R=   +8.18 diff=2.71
+    MIR548XHG        baseMean=     15.3 lfc_py=   +5.66 lfc_R=   +8.20 diff=2.54
+    SERPINA4         baseMean=    114.7 lfc_py=  +10.59 lfc_R=   +8.12 diff=2.47
+    MAGEA1           baseMean=     68.4 lfc_py=   +8.19 lfc_R=   +6.32 diff=1.87
+    LINC01419        baseMean=     27.0 lfc_py=   +6.53 lfc_R=   +8.25 diff=1.72
+    LINC00676        baseMean=    122.6 lfc_py=   +9.01 lfc_R=  +10.57 diff=1.55
+  -> discrepancies are concentrated in very-low-count genes with extreme
+     fold-change estimates, i.e. exactly the genes whose individual
+     fold-changes the manuscript already flags as imprecise in the absence
+     of log-fold-change shrinkage. They do not affect any significance call.
+
+--- verdict ---
+  The two implementations agree EXACTLY on every manuscript-relevant
+  quantity: identical rank order (Spearman rho = 1.000), identical
+  significance calls (5075 genes, Jaccard = 1.000, zero
+  regulation-call disagreements), and near-identical fold-change-ranked
+  candidate pools (147/150 up, 150/150 down).
+  The 'similar but not identical' caveat is thus quantified rather than
+  merely repeated: the residual numerical differences are confined to
+  low-count genes with extreme fold-change estimates and change no
+  conclusion in this manuscript.
+
+scripts/transcriptomics/06_compare_implementations.py done; outputs in <repo>/results/tables

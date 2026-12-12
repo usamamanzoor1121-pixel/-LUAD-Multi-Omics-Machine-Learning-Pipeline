@@ -1,0 +1,48 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+project root: <repo> 
+==============================================================
+scripts/transcriptomics/05_differential_expression_R.R full-cohort DE with reference R DESeq2
+sessionInfo (key packages):
+  R: R version 4.1.2 (2021-11-01) 
+  DESeq2: 1.34.0 
+==============================================================
+reading count matrix ...
+  matrix: 26216 genes x 576 samples
+  design: Normal=59, Tumor=517 
+running DESeq() ...
+estimating size factors
+estimating dispersions
+gene-wise dispersion estimates
+mean-dispersion relationship
+final dispersion estimates
+fitting model and testing
+-- replacing outliers and refitting for 2073 genes
+-- DESeq argument 'minReplicatesForReplace' = 7 
+-- original counts are preserved in counts(dds)
+estimating dispersions
+fitting model and testing
+
+DESeq2 results summary:
+
+out of 26216 with nonzero total read count
+adjusted p-value < 0.1
+LFC > 0 (up)       : 13699, 52%
+LFC < 0 (down)     : 7223, 28%
+outliers [1]       : 0, 0%
+low counts [2]     : 0, 0%
+(mean count < 2)
+[1] see 'cooksCutoff' argument of ?results
+[2] see 'independentFiltering' argument of ?results
+
+NULL
+
+--- R DESeq2 FULL COHORT RESULTS ---
+genes tested               : 26216 
+significant (all biotypes) : 5075 (3671 up / 1404 down)
+significant protein-coding : 2918 (1893 up / 1025 down)
+
+written: <repo>/results/tables/LUAD_DEG_results_R_DESeq2.csv 
+elapsed: 3.9 min

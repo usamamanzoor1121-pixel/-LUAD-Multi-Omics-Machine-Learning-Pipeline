@@ -1,0 +1,2 @@
+patients,nonsyn_variants,syn_variants,cohort_nonsyn_fraction,genes_total,genes_testable,genes_selected_fdr05,claimed_artifacts_neutral,claimed_artifacts_tested,claimed_drivers_selected,claimed_drivers_tested,method
+557,146814,42349,0.7761242949202539,17230,5979,10,8,10,7,14,"one-sided binomial test of non-synonymous excess vs cohort-wide non-synonymous fraction, synonymous variants in the same gene as the internal neutral baseline; BH-corrected. NOT MutSigCV."

@@ -1,0 +1,2 @@
+matched_tumour_patients,promoter_genes_tested,promoter_median_rho,promoter_pct_negative,promoter_fdr_sig_negative,promoter_fdr_sig_positive,genebody_genes_tested,genebody_median_rho,permuted_median_rho,permuted_fdr_sig_negative
+455,18762,-0.09484358846347223,71.28770919944569,9105,2439,12118,0.030386029458600756,0.0028226063294461163,0

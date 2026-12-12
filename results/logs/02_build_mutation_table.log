@@ -1,0 +1,56 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+Found 618 MAF files on disk.
+Parsed 618 files successfully, 0 failed.
+Combined MAF: 194729 variants across 557 unique patients.
+
+Variant classification distribution:
+                          count    pct
+Variant_Classification               
+Missense_Mutation       126254  64.84
+Silent                   42349  21.75
+Nonsense_Mutation        10454   5.37
+Frame_Shift_Del           4256   2.19
+Splice_Site               3719   1.91
+Intron                    1730   0.89
+RNA                       1459   0.75
+Frame_Shift_Ins           1290   0.66
+Splice_Region             1110   0.57
+In_Frame_Del               406   0.21
+3'UTR                      395   0.20
+5'Flank                    328   0.17
+5'UTR                      272   0.14
+3'Flank                    270   0.14
+Translation_Start_Site     211   0.11
+Nonstop_Mutation           175   0.09
+In_Frame_Ins                49   0.03
+IGR                          2   0.00
+
+Top 20 mutated genes (of 557 patients):
+    gene  n_patients_mutated  pct_patients
+   TP53                 276         49.55
+    TTN                 242         43.45
+  MUC16                 224         40.22
+  CSMD3                 210         37.70
+   RYR2                 198         35.55
+  LRP1B                 185         33.21
+  ZFHX4                 171         30.70
+  USH2A                 166         29.80
+   KRAS                 149         26.75
+  XIRP2                 134         24.06
+    FLG                 129         23.16
+  SPTA1                 123         22.08
+   NAV3                 115         20.65
+COL11A1                 114         20.47
+ ZNF536                 110         19.75
+   ANK2                 106         19.03
+   FAT3                 105         18.85
+   PCLO                 103         18.49
+  CSMD1                 101         18.13
+   APOB                 100         17.95
+
+TMB summary: median=4.42/Mb, 90th pct cutoff=15.29/Mb, n_hypermutated=56
+
+STEP 3 COMPLETE - real mutation analysis saved to data/results/

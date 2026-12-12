@@ -1,0 +1,24 @@
+# Python dependencies, pinned to the versions the published analysis was run
+# with. Install into a clean environment:
+#
+#     python3 -m pip install -r environment/requirements.txt
+#
+# Python 3.10.12 was used. Nothing here requires a GPU.
+#
+# The R step (scripts/transcriptomics/05_differential_expression_R.R) has its
+# own dependency, Bioconductor DESeq2; see software_versions.txt.
+
+pandas==2.3.3
+numpy==2.2.6
+scipy==1.15.3
+statsmodels==0.15.0
+matplotlib==3.10.9
+seaborn==0.13.2
+adjustText==1.4.0
+pydeseq2==0.5.2
+gseapy==1.3.2
+lifelines==0.30.0
+networkx==3.4.2
+requests==2.34.2
+pyarrow==25.0.1
+tabulate==0.10.0

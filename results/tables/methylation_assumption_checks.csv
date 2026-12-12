@@ -1,0 +1,4 @@
+check,n_probes_tested,fraction_rejecting_p05
+normality_tumor,2000,0.8695
+normality_normal,2000,0.2175
+dmp_concordance_ttest_vs_mannwhitney,20821,0.9996638009701744

@@ -1,0 +1,63 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+Patients total: 557
+Multi-barcode patients: 26
+Patients with mixed sample types (Primary + Recurrent): 2
+
+Patients with >=1 non-synonymous variant: before Primary-Tumor filter=557, after=557 (expect no loss, verified separately that every patient has a '01' barcode)
+
+[ALL_ALIQUOTS] median TMB=4.42/Mb, 90th pct cutoff=15.29/Mb, n_hypermutated=56
+
+[ONE_ALIQUOT] median TMB=4.24/Mb, 90th pct cutoff=13.95/Mb, n_hypermutated=56
+
+[UNION] median TMB=4.26/Mb, 90th pct cutoff=13.95/Mb, n_hypermutated=56
+
+--- Multi-aliquot patients: ALL_ALIQUOTS vs UNION ---
+     patient  n_barcodes  n_variants_ALL_ALIQUOTS  n_variants_UNION  TMB_per_Mb_ALL_ALIQUOTS  TMB_per_Mb_UNION  hypermutated_ALL_ALIQUOTS  hypermutated_UNION  pct_reduction
+TCGA-44-4112           6                     2093               427                55.078947         11.236842                       True               False      79.598662
+TCGA-44-2656           6                     3960               832               104.210526         21.894737                       True                True      78.989899
+TCGA-44-6146           5                      168                37                 4.421053          0.973684                      False               False      77.976190
+TCGA-44-5645           5                      157                36                 4.131579          0.947368                      False               False      77.070064
+TCGA-44-2666           6                      169                46                 4.447368          1.210526                      False               False      72.781065
+TCGA-44-2662           4                      626               196                16.473684          5.157895                       True               False      68.690096
+TCGA-44-2668           4                     1078               352                28.368421          9.263158                       True               False      67.346939
+TCGA-44-6147           5                      624               205                16.421053          5.394737                       True               False      67.147436
+TCGA-44-6775           5                      238                81                 6.263158          2.131579                      False               False      65.966387
+TCGA-44-2665           4                      134                48                 3.526316          1.263158                      False               False      64.179104
+TCGA-44-3918           3                     2270               915                59.736842         24.078947                       True                True      59.691630
+TCGA-50-5066           2                      521               217                13.710526          5.710526                      False               False      58.349328
+TCGA-93-A4JP           3                      221               101                 5.815789          2.657895                      False               False      54.298643
+TCGA-50-5946           2                     1085               532                28.552632         14.000000                       True                True      50.967742
+TCGA-44-3917           2                      358               190                 9.421053          5.000000                      False               False      46.927374
+TCGA-64-1676           2                      959               512                25.236842         13.473684                       True               False      46.611053
+TCGA-93-8067           3                      754               414                19.842105         10.894737                       True               False      45.092838
+TCGA-55-1592           2                      837               461                22.026316         12.131579                       True               False      44.922342
+TCGA-67-3770           2                      346               191                 9.105263          5.026316                      False               False      44.797688
+TCGA-55-1596           2                      321               178                 8.447368          4.684211                      False               False      44.548287
+TCGA-44-2655           2                      287               161                 7.552632          4.236842                      False               False      43.902439
+TCGA-55-1594           2                      243               137                 6.394737          3.605263                      False               False      43.621399
+TCGA-67-3771           2                     1795              1021                47.236842         26.868421                       True                True      43.119777
+TCGA-67-3774           2                      161                92                 4.236842          2.421053                      False               False      42.857143
+TCGA-44-3919           2                       61                37                 1.605263          0.973684                      False               False      39.344262
+TCGA-64-1680           2                       80                50                 2.105263          1.315789                      False               False      37.500000
+
+Patients whose hypermutator call differs between ALL_ALIQUOTS and UNION: 14
+     patient  TMB_per_Mb_ALL_ALIQUOTS  TMB_per_Mb_UNION  hypermutated_ALL_ALIQUOTS  hypermutated_UNION
+TCGA-05-4398                14.815789         14.815789                      False                True
+TCGA-05-4424                14.526316         14.526316                      False                True
+TCGA-17-Z045                14.526316         14.526316                      False                True
+TCGA-44-2662                16.473684          5.157895                       True               False
+TCGA-44-2668                28.368421          9.263158                       True               False
+TCGA-44-4112                55.078947         11.236842                       True               False
+TCGA-44-6147                16.421053          5.394737                       True               False
+TCGA-55-1592                22.026316         12.131579                       True               False
+TCGA-55-7995                14.394737         14.394737                      False                True
+TCGA-55-8302                14.605263         14.605263                      False                True
+TCGA-55-A4DG                15.131579         15.131579                      False                True
+TCGA-64-1676                25.236842         13.473684                       True               False
+TCGA-75-6214                15.131579         15.131579                      False                True
+TCGA-93-8067                19.842105         10.894737                       True               False
+
+TMB CORRECTION COMPLETE

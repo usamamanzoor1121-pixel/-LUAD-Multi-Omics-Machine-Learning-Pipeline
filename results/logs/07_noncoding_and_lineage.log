@@ -1,0 +1,158 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+==============================================================================
+scripts/transcriptomics/07_noncoding_and_lineage.py non-coding RNA characterisation and immunoglobulin specificity test
+==============================================================================
+cohort   : full
+DE table : LUAD_DEG_results.csv
+expression: LUAD_log2_normalized.csv
+
+==============================================================================
+PART A -- lncRNA characterisation
+==============================================================================
+lncRNA features tested (passed count filter): 5917
+lncRNA features significant (padj<0.05, |log2FC|>1.5): 1466 (1150 up / 316 down)
+
+top 10 significant lncRNAs by |log2FC|:
+   LINC00676          log2FC=   +9.01  padj=4.75e-17  baseMean=    122.6
+   AC026336.3         log2FC=   +8.86  padj=2.46e-12  baseMean=     21.1
+   DSCAM-AS1          log2FC=   +8.21  padj=4.77e-27  baseMean=    491.6
+   LCAL1              log2FC=   +7.85  padj=6.53e-113  baseMean=   1311.8
+   AL359704.2         log2FC=   +7.77  padj=7.12e-33  baseMean=    109.0
+   AC026785.3         log2FC=   +7.62  padj=1.37e-30  baseMean=     57.4
+   LINC02418          log2FC=   +7.58  padj=2.89e-29  baseMean=    133.3
+   FOXD3-AS1          log2FC=   +7.06  padj=7.72e-56  baseMean=     52.2
+   LINC01833          log2FC=   +6.94  padj=4.95e-47  baseMean=     69.8
+   AC010789.1         log2FC=   +6.91  padj=9.77e-37  baseMean=     62.5
+
+curated LUAD/NSCLC lncRNA panel: 35 members, 33 testable in this dataset, 18 meeting full significance criteria
+
+panel members meeting full significance criteria:
+   AFAP1-AS1      log2FC=  +6.30 padj=1.11e-124  (AFAP1 antisense 1; reported oncogenic in NSCLC)
+   LINC00511      log2FC=  +3.05 padj=3.04e-87  (reported oncogenic in NSCLC)
+   PCAT6          log2FC=  +2.77 padj=1.23e-77  (prostate cancer associated transcript 6; reported in NSCLC)
+   FENDRR         log2FC=  -3.94 padj=4.06e-76  (FOXF1 adjacent; reported tumour-suppressive in lung)
+   PVT1           log2FC=  +2.72 padj=7.03e-67  (MYC-adjacent; reported oncogenic in NSCLC)
+   SNHG1          log2FC=  +1.56 padj=4.49e-41  (small nucleolar RNA host gene 1; pan-cancer oncogenic)
+   CASC9          log2FC=  +5.44 padj=8.83e-39  (cancer susceptibility 9)
+   LINC00472      log2FC=  -2.30 padj=1.33e-38  (reported tumour-suppressive / favourable prognosis in LUAD)
+   LINC00665      log2FC=  +2.28 padj=1.24e-32  (reported oncogenic in LUAD)
+   LUCAT1         log2FC=  +2.91 padj=1.84e-32  (lung cancer associated transcript 1 (SCAL1); smoke-induced)
+   UCA1           log2FC=  +4.40 padj=8.59e-32  (reported oncogenic / EGFR-TKI resistance in NSCLC)
+   HOTAIR         log2FC=  +6.76 padj=6.27e-29  (HOX antisense; reported pro-metastatic in NSCLC)
+   ADAMTS9-AS2    log2FC=  -1.85 padj=1.18e-24  (reported tumour-suppressive in lung cancer)
+   MIR31HG        log2FC=  +3.45 padj=5.64e-21  (miR-31 host gene; reported in lung cancer)
+   LINC01234      log2FC=  +3.48 padj=1.25e-15  (reported oncogenic in LUAD)
+   SFTA1P         log2FC=  -1.79 padj=1.26e-12  (surfactant-associated 1 pseudogene; lung-specific, reported down in LUAD)
+   H19            log2FC=  +2.25 padj=7.34e-12  (imprinted; reported oncogenic in lung cancer)
+   MEG3           log2FC=  +1.57 padj=2.33e-09  (imprinted; reported tumour-suppressive)
+
+panel members tested but NOT significant (informative negatives):
+   MIR210HG       log2FC= +1.16 padj=2.38e-16   FDR-significant but |log2FC|<=1.5 (below effect-size threshold)
+   DANCR          log2FC= +0.94 padj=2.40e-15   FDR-significant but |log2FC|<=1.5 (below effect-size threshold)
+   GAS5           log2FC= +1.18 padj=3.95e-15   FDR-significant but |log2FC|<=1.5 (below effect-size threshold)
+   ZFAS1          log2FC= +0.80 padj=6.68e-11   FDR-significant but |log2FC|<=1.5 (below effect-size threshold)
+   CDKN2B-AS1     log2FC= +0.86 padj=3.24e-05   FDR-significant but |log2FC|<=1.5 (below effect-size threshold)
+   CRNDE          log2FC= +0.64 padj=3.74e-05   FDR-significant but |log2FC|<=1.5 (below effect-size threshold)
+   NORAD          log2FC= -0.23 padj=5.02e-04   FDR-significant but |log2FC|<=1.5 (below effect-size threshold)
+   TUG1           log2FC= +0.23 padj=5.29e-04   FDR-significant but |log2FC|<=1.5 (below effect-size threshold)
+   SNHG16         log2FC= +0.30 padj=8.99e-04   FDR-significant but |log2FC|<=1.5 (below effect-size threshold)
+   SOX2-OT        log2FC= +0.66 padj=1.35e-03   FDR-significant but |log2FC|<=1.5 (below effect-size threshold)
+   MALAT1         log2FC= +0.53 padj=3.45e-03   FDR-significant but |log2FC|<=1.5 (below effect-size threshold)
+   NEAT1          log2FC= +0.35 padj=3.50e-02   FDR-significant but |log2FC|<=1.5 (below effect-size threshold)
+   XIST           log2FC= +0.67 padj=1.58e-01   tested, not significant
+   TP53TG1        log2FC= +0.15 padj=2.01e-01   tested, not significant
+   HAGLR          log2FC= -0.23 padj=2.93e-01   tested, not significant
+
+panel members not testable here (count filter / annotation):
+   HOTTIP, LINC00941
+
+==============================================================================
+PART B -- immunoglobulin specificity test
+==============================================================================
+significant immunoglobulin features: 228 (228 up / 0 down)
+loading normalised expression matrix (144 MB) ...
+matrix: 26216 genes x 576 samples (517 tumour, 59 normal)
+Ig score computed from 228 IG features across 517 tumours (mean=6.22, sd=1.69)
+
+Spearman correlation of the Ig score with marker expression across tumours:
+
+  [B_LINEAGE]  median |rho| = 0.573
+     CD79A     (B cell                ) rho=+0.890 padj=1.09e-176 ***
+     CD19      (B cell                ) rho=+0.728 padj=6.36e-86 ***
+     CD79B     (B cell                ) rho=+0.725 padj=1.05e-84 ***
+     TNFRSF13C (B cell                ) rho=+0.596 padj=1.42e-50 ***
+     MS4A1     (B cell                ) rho=+0.550 padj=7.92e-42 ***
+     PAX5      (B cell                ) rho=+0.485 padj=1.49e-31 ***
+     CR2       (B cell                ) rho=+0.391 padj=3.85e-20 ***
+     BLNK      (B cell                ) rho=+0.346 padj=7.03e-16 ***
+
+  [PLASMA_CELL]  median |rho| = 0.792
+     MZB1      (plasma cell           ) rho=+0.946 padj=4.12e-252 ***
+     TNFRSF17  (plasma cell           ) rho=+0.916 padj=1.56e-205 ***
+     DERL3     (plasma cell           ) rho=+0.904 padj=1.64e-191 ***
+     JCHAIN    (plasma cell           ) rho=+0.792 padj=1.50e-111 ***
+     PRDM1     (plasma cell           ) rho=+0.677 padj=3.67e-70 ***
+     XBP1      (plasma cell           ) rho=+0.383 padj=2.79e-19 ***
+     SDC1      (plasma cell           ) rho=-0.082 padj=6.34e-02 ns 
+
+  [SPECIFICITY]  median |rho| = 0.362
+     CD3E      (T cell                ) rho=+0.499 padj=1.68e-33 ***
+     CD2       (T cell                ) rho=+0.467 padj=5.25e-29 ***
+     PTPRC     (pan-leukocyte (CD45)  ) rho=+0.461 padj=2.54e-28 ***
+     CD8A      (T cell                ) rho=+0.455 padj=1.44e-27 ***
+     ACTA2     (stromal/smooth muscle ) rho=+0.375 padj=1.58e-18 ***
+     PECAM1    (endothelial           ) rho=+0.362 padj=2.55e-17 ***
+     COL1A1    (fibroblast            ) rho=+0.236 padj=6.99e-08 ***
+     LYZ       (myeloid               ) rho=+0.216 padj=8.60e-07 ***
+     KRT18     (epithelial            ) rho=-0.125 padj=4.61e-03 **
+     NKX2-1    (lung epithelial       ) rho=-0.127 padj=4.07e-03 **
+     EPCAM     (epithelial            ) rho=-0.209 padj=1.91e-06 ***
+     not available: CD68
+
+  --- specificity comparisons (|rho| distributions) ---
+  B-lineage + plasma markers : median |rho| = 0.677  (n=15)
+  T-cell markers             : median |rho| = 0.467  (n=3)
+  epithelial/stromal/endoth. : median |rho| = 0.222  (n=6)
+  B-lineage vs non-immune    : Mann-Whitney U=82.0, one-sided p=0.001179
+  B-lineage vs T-cell        : Mann-Whitney U=32.0, one-sided p=0.1507
+   (a non-significant result here means the Ig signal tracks general immune
+    infiltration rather than B-lineage specifically -- reported either way)
+
+  --- tumour-vs-normal DE status of the markers themselves ---
+
+  [B_LINEAGE]
+     CD19      log2FC= +2.01 padj=4.84e-20 SIG
+     MS4A1     log2FC= +1.64 padj=5.58e-10 SIG
+     CD79A     log2FC= +2.04 padj=1.69e-21 SIG
+     CD79B     log2FC= +0.87 padj=3.51e-06 ns 
+     PAX5      log2FC= +1.74 padj=9.22e-13 SIG
+     CR2       log2FC= +1.75 padj=7.70e-11 SIG
+     TNFRSF13C log2FC= +1.50 padj=3.99e-13 SIG
+     BLNK      log2FC= +0.51 padj=1.46e-05 ns 
+
+  [PLASMA_CELL]
+     MZB1      log2FC= +2.14 padj=1.30e-23 SIG
+     JCHAIN    log2FC= +0.23 padj=3.26e-01 ns 
+     DERL3     log2FC= +2.20 padj=1.57e-33 SIG
+     TNFRSF17  log2FC= +1.85 padj=3.25e-17 SIG
+     PRDM1     log2FC= +0.02 padj=8.69e-01 ns 
+     XBP1      log2FC= +0.54 padj=1.68e-06 ns 
+     SDC1      log2FC= +0.83 padj=1.64e-12 ns 
+
+  [SPECIFICITY]
+     CD3E      log2FC= +0.09 padj=6.01e-01 ns 
+     CD8A      log2FC= +0.05 padj=8.08e-01 ns 
+     CD2       log2FC= +0.12 padj=4.48e-01 ns 
+     EPCAM     log2FC= +1.64 padj=4.16e-60 SIG
+     KRT18     log2FC= +1.23 padj=8.07e-23 ns 
+     NKX2-1    log2FC= +0.17 padj=3.84e-01 ns 
+     PECAM1    log2FC= -2.31 padj=1.60e-122 SIG
+     ACTA2     log2FC= -0.43 padj=3.52e-03 ns 
+     COL1A1    log2FC= +2.92 padj=3.85e-51 SIG
+     PTPRC     log2FC= -0.88 padj=1.57e-09 ns 
+     LYZ       log2FC= -1.04 padj=2.86e-06 ns 
+
+files written to results/tables/

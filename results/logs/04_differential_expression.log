@@ -1,0 +1,92 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+==============================================================================
+scripts/transcriptomics/04_differential_expression.py full-cohort differential expression (pydeseq2)
+==============================================================================
+count matrix after filter: 26216 genes x 576 samples
+design: {'Tumor': 517, 'Normal': 59}
+
+fitting DESeq2 model via pydeseq2 (this is the slow step) ...
+Fitting size factors...
+Using None as control genes, passed at DeseqDataSet initialization
+... done in 0.60 seconds.
+
+Fitting dispersions...
+... done in 17.93 seconds.
+
+Fitting dispersion trend curve...
+... done in 0.58 seconds.
+
+Fitting MAP dispersions...
+... done in 22.60 seconds.
+
+Fitting LFCs...
+... done in 9.66 seconds.
+
+Calculating cook's distance...
+... done in 1.25 seconds.
+
+Replacing 2073 outlier genes.
+
+Fitting dispersions...
+... done in 1.90 seconds.
+
+Fitting MAP dispersions...
+... done in 1.50 seconds.
+
+Fitting LFCs...
+... done in 1.34 seconds.
+
+  model fitted in 1.2 min
+Running Wald tests...
+... done in 2.68 seconds.
+
+Log2 fold change & Wald test p-value: condition Tumor vs Normal
+                       baseMean  log2FoldChange  ...        pvalue          padj
+gene_id                                          ...                            
+ENSG00000000003.15  3114.442714        1.122937  ...  3.920973e-28  3.950509e-27
+ENSG00000000419.13  1549.193435        0.262728  ...  5.483212e-04  8.993025e-04
+ENSG00000000457.14   744.236475        0.440221  ...  2.633797e-12  8.938205e-12
+ENSG00000000460.17   365.111730        1.696119  ...  1.068188e-67  7.548145e-66
+ENSG00000000938.13  1391.785350       -2.083680  ...  4.479988e-53  1.654188e-51
+...                         ...             ...  ...           ...           ...
+ENSG00000288658.1     39.513960        1.277364  ...  3.486190e-09  9.200118e-09
+ENSG00000288663.1     25.731713        0.949039  ...  1.530829e-11  4.887022e-11
+ENSG00000288670.1    250.753545        0.332998  ...  1.881107e-04  3.238237e-04
+ENSG00000288674.1      6.845013       -0.370020  ...  4.546571e-03  6.716607e-03
+ENSG00000288675.1     16.168825        0.975007  ...  3.308677e-14  1.298896e-13
+
+[26216 rows x 6 columns]
+
+--- FULL COHORT RESULTS ---
+genes tested                  : 26216
+significant (all biotypes)    : 5075 (3671 up / 1404 down)
+significant protein-coding    : 2918 (1893 up / 1025 down)
+protein-coding share          : 57.5%
+
+biotype composition of significant features:
+   protein_coding                           2918
+   lncRNA                                   1466
+   processed_pseudogene                      154
+   IG_V_gene                                 137
+   transcribed_unprocessed_pseudogene         91
+   unprocessed_pseudogene                     63
+   IG_V_pseudogene                            62
+   TEC                                        39
+   transcribed_processed_pseudogene           31
+   transcribed_unitary_pseudogene             30
+   IG_C_gene                                  13
+   snoRNA                                     12
+
+immunoglobulin segments significant: 228 (228 up / 0 down); median log2FC=2.51
+
+writing normalised (log2) expression matrix ...
+
+--- paired-sample sensitivity analysis (full cohort) ---
+matched pairs used: 58 (patients listed as paired: 58)
+direction-concordant      : 98.1%
+still significant (padj<.05): 91.6%
+
+scripts/transcriptomics/04_differential_expression.py done in 1.7 min; outputs in <repo>/results/tables

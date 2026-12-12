@@ -1,0 +1,94 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+==============================================================================
+scripts/enrichment/09_enrichment_and_network.py full-cohort PPI, ORA and GSEA
+==============================================================================
+
+==============================================================================
+1. PPI network on the full-cohort candidate pool
+==============================================================================
+candidate pool: 300 genes (150 up / 150 down), 300 unique symbols, 100% protein-coding
+STRING version reported: 12.5
+  pinning queries to version-stable host: https://version-12-5.string-db.org/api
+querying STRING (confidence >= 700) ...
+  note: reconstructed `queryItem` from `queryIndex` (STRING v12.5 schema)
+  STRING resolved 299/300 symbols
+  unresolved symbols (1): ['AQP4']
+  network: 116 nodes, 113 edges
+
+  top 20 hubs by degree centrality (computed on the full network):
+      1. IL6          degree=  9 log2FC= -2.85 (DOWN)
+      2. MAGEA1       degree=  8 log2FC= +8.19 (UP)
+      3. MAGEA6       degree=  5 log2FC=+10.00 (UP)
+      4. CTAG2        degree=  5 log2FC= +5.36 (UP)
+      5. MAGEA3       degree=  5 log2FC= +9.30 (UP)
+      6. F2           degree=  5 log2FC= +5.77 (UP)
+      7. FGF10        degree=  4 log2FC= -3.08 (DOWN)
+      8. MAGEA4       degree=  4 log2FC= +7.06 (UP)
+      9. CSAG1        degree=  4 log2FC= +7.35 (UP)
+     10. CAV1         degree=  4 log2FC= -3.41 (DOWN)
+     11. SST          degree=  4 log2FC= +6.45 (UP)
+     12. TEK          degree=  4 log2FC= -3.28 (DOWN)
+     13. PRAME        degree=  4 log2FC= +7.58 (UP)
+     14. MAGEA12      degree=  4 log2FC=+12.58 (UP)
+     15. HBA2         degree=  3 log2FC= -4.12 (DOWN)
+     16. HBA1         degree=  3 log2FC= -4.38 (DOWN)
+     17. HBB          degree=  3 log2FC= -4.25 (DOWN)
+     18. ARC          degree=  3 log2FC= -3.40 (DOWN)
+     19. PDX1         degree=  3 log2FC= +7.80 (UP)
+     20. ALAS2        degree=  3 log2FC= -4.15 (DOWN)
+
+==============================================================================
+2. Over-representation analysis (explicit background, archived gene sets)
+==============================================================================
+background: 16878 protein-coding tested genes
+query UP: 1893, query DOWN: 1025
+  KEGG_2021_Human                  UP   : 320 terms tested, 9 significant
+  KEGG_2021_Human                  DOWN : 320 terms tested, 15 significant
+  GO_Biological_Process_2023       UP   : 5407 terms tested, 55 significant
+  GO_Biological_Process_2023       DOWN : 5407 terms tested, 112 significant
+
+  total significant terms: 191
+
+==============================================================================
+3. GSEA on the full-cohort ranked list
+==============================================================================
+ranked list: 16878 genes, +29.8 (PYCR1) .. -26.1 (OTUD1)
+  KEGG_2021_Human                 : 312 terms scored, 101 with FDR q<0.05
+      Cell cycle                                                   NES= +2.42 q=0
+      Osteoclast differentiation                                   NES= -2.40 q=0
+      DNA replication                                              NES= +2.39 q=0
+      Graft-versus-host disease                                    NES= -2.39 q=0
+      Renin secretion                                              NES= -2.37 q=0
+      Malaria                                                      NES= -2.34 q=0
+      Asthma                                                       NES= -2.31 q=0
+      Aminoacyl-tRNA biosynthesis                                  NES= +2.28 q=0
+      Regulation of lipolysis in adipocytes                        NES= -2.27 q=0.000398
+      Platelet activation                                          NES= -2.24 q=0.000341
+  GO_Biological_Process_2023      : 3482 terms scored, 480 with FDR q<0.05
+      DNA-templated DNA Replication (GO:0006261)                   NES= +2.69 q=0
+      Negative Regulation Of Blood Vessel Endothelial Cell Migrati NES= -2.57 q=0
+      Mitotic Sister Chromatid Segregation (GO:0000070)            NES= +2.56 q=0
+      Spindle Assembly Checkpoint Signaling (GO:0071173)           NES= +2.54 q=0
+      Mitotic Spindle Assembly Checkpoint Signaling (GO:0007094)   NES= +2.54 q=0
+      Mitotic Spindle Checkpoint Signaling (GO:0071174)            NES= +2.54 q=0
+      Negative Regulation Of Mitotic Metaphase/Anaphase Transition NES= +2.46 q=0
+      Positive Regulation Of Phagocytosis (GO:0050766)             NES= -2.46 q=0
+      Metaphase Plate Congression (GO:0051310)                     NES= +2.45 q=0
+      Transforming Growth Factor Beta Receptor Signaling Pathway ( NES= -2.45 q=0
+
+==============================================================================
+4. Subset (corrected) vs full cohort
+==============================================================================
+top-20 hub overlap (corrected subset vs full): 15/20
+  shared : ['ARC', 'CAV1', 'CSAG1', 'HBA1', 'HBA2', 'HBB', 'IL6', 'MAGEA1', 'MAGEA12', 'MAGEA3', 'MAGEA4', 'MAGEA6', 'PRAME', 'SST', 'TEK']
+  subset-only: ['CAV3', 'CYP1A2', 'KRT6A', 'KRT75', 'UGT1A10']
+  full-only  : ['ALAS2', 'CTAG2', 'F2', 'FGF10', 'PDX1']
+
+significant ORA terms: subset=180, full=191, shared=164 (Jaccard=0.792)
+  retained from subset: 164/180 (91.1%)
+  lost at full cohort (16): ['Ascorbate and aldarate metabolism', 'Cardiac Muscle Tissue Morphogenesis (GO:0055008)', 'Centromere Complex Assembly (GO:0034508)', 'Cranial Nerve Development (GO:0021545)', 'DNA-templated DNA Replication (GO:0006261)', 'Epidermal Cell Differentiation (GO:0009913)', 'Inner Ear Morphogenesis (GO:0042472)', 'Kinetochore Organization (GO:0051383)', 'Mitotic Spindle Elongation (GO:0000022)', 'Mitotic Spindle Midzone Assembly (GO:0051256)'] ...
+
+scripts/enrichment/09_enrichment_and_network.py done in 2.6 min; outputs in <repo>/results/tables

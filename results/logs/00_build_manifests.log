@@ -1,0 +1,38 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+Fetching case-level clinical metadata ...
+  -> 585 cases saved to clinical_cases_raw.json
+  -> clinical_cases.csv (585 rows x 19 cols)
+Fetching file manifest: rnaseq ...
+  -> manifest_rnaseq.csv: 601 rows (601 unique files, 2.54 GB)
+     sample_type breakdown:
+sample_type
+Primary Tumor          540
+Solid Tissue Normal     59
+Recurrent Tumor          2
+Name: count, dtype: int64
+Fetching file manifest: mutations ...
+  -> manifest_mutations.csv: 1236 rows (618 unique files, 0.06 GB)
+     sample_type breakdown:
+sample_type
+Primary Tumor           312
+Blood Derived Normal    222
+Solid Tissue Normal      81
+FFPE Scrolls              2
+Recurrent Tumor           1
+Name: count, dtype: int64
+Fetching file manifest: methylation ...
+  -> manifest_methylation.csv: 507 rows (507 unique files, 6.66 GB)
+     sample_type breakdown:
+sample_type
+Primary Tumor          473
+Solid Tissue Normal     32
+Recurrent Tumor          2
+Name: count, dtype: int64
+# [redacted] A UnicodeEncodeError traceback followed here. It was raised by
+# the Windows console encoder on a decorative final print statement, after
+# all four output files had been written successfully (see the counts
+# above). It affected no output. Removed because the traceback carried the
+# private interpreter and script paths.

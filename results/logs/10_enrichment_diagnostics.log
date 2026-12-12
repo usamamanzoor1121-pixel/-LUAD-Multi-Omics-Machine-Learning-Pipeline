@@ -1,0 +1,43 @@
+# Execution log of the published run. Filesystem paths and the
+# development-era script and file names were redacted; see
+# results/logs/README.md. No value, count or timing was altered.
+# ---------------------------------------------------------------
+==========================================================================
+scripts/enrichment/10_enrichment_diagnostics.py full-cohort enrichment diagnostics
+==========================================================================
+background 16878, UP 1893, DOWN 1025
+
+--- 1. ORA vs GSEA concordance (full cohort) ---
+  KEGG_2021_Human              UP    ORA=   9 GSEA=  29 both=   4
+  KEGG_2021_Human              DOWN  ORA=  15 GSEA=  72 both=  12
+  GO_Biological_Process_2023   UP    ORA=  55 GSEA= 166 both=  25
+  GO_Biological_Process_2023   DOWN  ORA= 112 GSEA= 314 both=  74
+
+  UP   : 29 of 64 ORA terms corroborated by GSEA
+  DOWN : 86 of 127 ORA terms corroborated by GSEA
+
+--- 2. histone-depletion diagnostic (full cohort) ---
+  histone genes in background 51, in UP query 34 (1.8% of 1893)
+  H1-2, H1-3, H1-4, H1-5, H2AC11, H2AC13, H2AC8, H2AW, H2BC11, H2BC13, H2BC15, H2BC17, H2BC18, H2BC4, H2BC5, H2BC6, H2BC7, H2BC8, H2BC9, H3C10, H3C12, H3C13, H3C14, H3C2, H3C3, H3C6, H3C8, H4C11, H4C12, H4C14, H4C3, H4C4, H4C5, H4C8
+  median log2FC of histone genes in UP set: +2.57
+
+  KEGG_2021_Human (UP): 9 significant -> 6 after depletion; 3 lost
+    LOST Alcoholism                                           5.51e-06 -> 1.00e+00 (histones in term: 44)
+    LOST Systemic lupus erythematosus                         5.51e-06 -> 1.00e+00 (histones in term: 44)
+    LOST Neutrophil extracellular trap formation              6.45e-03 -> 1.00e+00 (histones in term: 44)
+  flagged terms:
+    Systemic lupus erythematosus                     5.51e-06 -> 1.00e+00  HISTONE-DRIVEN
+    Alcoholism                                       5.51e-06 -> 1.00e+00  HISTONE-DRIVEN
+    Neutrophil extracellular trap formation          6.45e-03 -> 1.00e+00  HISTONE-DRIVEN
+    Maturity onset diabetes of the young             4.13e-05 -> 6.85e-05  survives
+    Neuroactive ligand-receptor interaction          2.49e-07 -> 1.18e-07  survives
+    Cell cycle                                       6.45e-03 -> 7.57e-03  survives
+    DNA replication                                  1.00e+00 -> 1.00e+00  not significant
+
+  GO_Biological_Process_2023 (UP): 55 significant -> 53 after depletion; 3 lost
+    LOST Antimicrobial Humoral Response (GO:0019730)          1.54e-02 -> 6.70e-02 (histones in term: 4)
+    LOST Protein Localization To Chromosome, Centromeric Regi 3.83e-02 -> 3.32e-01 (histones in term: 3)
+    LOST Chromosome Condensation (GO:0030261)                 4.21e-02 -> 9.40e-01 (histones in term: 6)
+  flagged terms:
+
+scripts/enrichment/10_enrichment_diagnostics.py done; outputs in <repo>/results/tables
