@@ -98,9 +98,25 @@ data:
 > The Cancer Genome Atlas Lung Adenocarcinoma (TCGA-LUAD) project.
 > NCI Genomic Data Commons. https://portal.gdc.cancer.gov/projects/TCGA-LUAD
 
-The code and derived tables in this repository are separately licensed; see
-`LICENSE`. That licence covers the code and documentation only, and cannot and
-does not grant rights over the underlying patient data.
+## What the repository licence does and does not cover
+
+`LICENSE` is the MIT licence, and it is kept as the bare MIT text so that
+automated licence detection recognises it. Its scope, stated here rather than in
+the licence file, is:
+
+**Covered:** the analysis code in `scripts/` and the documentation in `docs/`.
+
+**Not covered:** the underlying patient data. The MIT licence cannot and does not
+grant rights over TCGA data. The files under `data/manifests/` and `results/` are
+derived from the open-access tier of the NCI Genomic Data Commons and remain
+subject to GDC data-use policy; reuse should follow the TCGA publication and
+data-use guidelines and cite TCGA as above.
+
+**Also not covered:** the archived third-party resources. The Enrichr gene-set
+definitions under `results/genesets/` and the HM450 probe annotation remain
+under the licences of their providers (Enrichr/MaayanLab and the Zhou
+laboratory). STRING's network is not redistributed here; only its release
+identifier and query parameters are recorded.
 
 ## Ethics
 

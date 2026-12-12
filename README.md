@@ -218,7 +218,8 @@ publication reference once one exists.
 Code and documentation: MIT (see `LICENSE`). The licence does not extend to the
 underlying TCGA data, which remain subject to NCI Genomic Data Commons policy,
 nor to the archived third-party gene-set definitions and annotation, which remain
-under their providers' licences.
+under their providers' licences. `docs/data_availability.md` sets out the scope
+precisely.
 
 ## Ethics
 

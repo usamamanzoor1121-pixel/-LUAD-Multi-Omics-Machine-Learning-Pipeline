@@ -20,23 +20,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Scope of this licence
-
-This licence covers the analysis code in scripts/ and the documentation in
-docs/.
-
-It does not cover, and cannot grant rights over, the underlying patient data.
-The files under data/manifests/ and results/ are derived from the open-access
-tier of the NCI Genomic Data Commons (project TCGA-LUAD). TCGA data are subject
-to the NCI Genomic Data Commons data-use policies, and the controlled-access
-tier of TCGA-LUAD is not used, redistributed or referenced here. Reuse of the
-derived tables should follow the TCGA publication and data-use guidelines and
-cite TCGA as the data source. See docs/data_availability.md.
-
-The third-party resources archived for reproducibility -- the Enrichr gene-set
-definitions under results/genesets/ and the recorded STRING release identifier
--- remain under the licences of their respective providers (Enrichr/MaayanLab,
-STRING, and the Zhou laboratory HM450 annotation).
